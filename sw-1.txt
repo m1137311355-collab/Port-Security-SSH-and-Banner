@@ -1,0 +1,15 @@
+sw-1 Port-Security, SSH and Banner 251123 1-v1
+-----------------------------------------------------------------
+
+en
+conf t
+host sw-1
+
+service password-encryption 
+enabl secret cisco
+
+int ra g1/0-3
+	sw mode acc
+	sw port-security maximum 3 
+	sw port-security mac-address stricky
+	sw port-security violatio trstrict 

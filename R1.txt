@@ -1,0 +1,36 @@
+R1# Port-Security, SSH and Banner 251123 1-v1
+-------------------------------------------------------------------
+
+en
+conf t
+host R1 
+
+service password-encryption 
+enable secrete cisco 
+
+int e0/0
+ip add 192.168.1.1 255.255.255.0
+ip access-group 10 in 
+no sh 
+
+
+username admin privilege 15 secret cisco
+
+
+ip domain name noone.com 
+crypto key generate rsa modulus 4096
+ip ssh version 2 
+
+
+line vty 0 4
+ login local
+ transport input ssh
+ 
+ip access-list standard 10
+	access-list 10 deny host 192.168.1.54
+	access-list 10 permit any
+
+
+banner exec # Welcome Back !! #
+
+banner login # This system is for authorized users only #
